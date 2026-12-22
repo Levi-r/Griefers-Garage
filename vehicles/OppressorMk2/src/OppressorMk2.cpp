@@ -381,7 +381,7 @@ static bool g_boosting;
 static float g_clockSum, g_gameStep, g_toldSum, g_toldMost, g_dtLast;
 static Vec g_told;
 static int g_missed;
-static const char* const kVersion = "2.7.1";
+static const char* const kVersion = "2.7.2";
 static Vec g_vel, g_lastPos;
 static int g_flame[2];
 // The lock: a vehicle near the nose gets a box, which closes in and turns red after half a second. Then it holds.

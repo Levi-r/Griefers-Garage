@@ -25,12 +25,13 @@ More are planned. See the [roadmap](ROADMAP.md).
 - **Consequences:** blow things up and the police come after you.
 - **Vehicle wheel:** eight slots, filled from a text file, with room for whatever comes next.
 
-The bike you see is one of the game's own motorcycles. The code can also show a custom Mk II model, but the converted model files depend on original game data, so they aren't included.
+It looks like the real thing once you [build the custom model](#4-build-the-custom-model), which takes one double-click. Without it, you ride one of the game's own motorcycles.
 
 ## Requirements
 
 - A compatible, legally obtained copy of the game that already runs with mods
 - [ViceHook](https://github.com/0x000NULL/vicehook) (developed with 0.27.0)
+- For the custom model: [vicerpf](https://github.com/0x000NULL/vicerpf/releases/latest) and its [mod loader](https://github.com/0x000NULL/vicerpf-modloader/releases/latest) (0.2.5 or newer), and game version 1.0.2.1
 - Optional: [Kerosene](https://github.com/ACDevkit/Kerosene), which adds a page for the mod under **Addons**
 
 ## Install
@@ -63,20 +64,32 @@ mods/
   OppressorMk2/
     OppressorMk2.ini
     sounds/
+    model/
 ```
 
 - **From the zip:** copy `OppressorMk2.asi` and the `OppressorMk2` folder.
-- **From your own build:** copy `OppressorMk2.asi`, make an `OppressorMk2` folder next to it, and put `OppressorMk2.ini` and the `sounds` folder inside.
+- **From your own build:** copy `OppressorMk2.asi`, make an `OppressorMk2` folder next to it, and put `OppressorMk2.ini` and the `sounds` and `model` folders inside.
 
-### 4. Play
+### 4. Build the custom model
 
-Start story mode. If it's already running, press **Insert** to reload plugins.
+The finished model files contain parts of the game, so they can't be shared here. This step makes them on your PC from your own copy instead. It only reads the game's folder and never changes it.
+
+1. Put `vicerpf_mods.dll` from the [mod loader](https://github.com/0x000NULL/vicerpf-modloader/releases/latest) next to `ViceHook.dll`. Use **0.2.5 or newer**, because older versions can crash the game.
+2. Download [vicerpf](https://github.com/0x000NULL/vicerpf/releases/latest), unzip it, and put `vicerpf.exe` in `mods/OppressorMk2/model`.
+3. In that same folder, double-click `build-model.bat`. If it asks for the game folder, drag in the one that has `levels.rpf` in it.
+4. When it says **Done**, restart the game.
+
+You can skip this step and still use everything else. To take the model out again, run `build-model.bat -Remove` from a command prompt in that folder.
+
+### 5. Play
+
+Start story mode. If it's already running, press **Insert** to reload plugins. The custom model only appears after a full restart.
 
 ### Update or uninstall
 
 To update, copy the new files over the old ones. Keep a copy of `OppressorMk2.ini` first if you changed it.
 
-To uninstall, delete `OppressorMk2.asi` and the `OppressorMk2` folder.
+To uninstall, delete `OppressorMk2.asi` and the `OppressorMk2` folder. If you built the custom model, also delete `loose/OppressorMk2`.
 
 ## Controls
 
@@ -122,6 +135,7 @@ bash test/run.sh
 vehicles/OppressorMk2/
   src/      the plugin
   sounds/   generated sound effects
+  model/    builds the custom model from your own game files
   test/     simulator and scripted scenarios
   tools/    sound generator and release packer
 ```
@@ -139,6 +153,6 @@ Bug reports, ideas and pull requests are welcome. Start with [CONTRIBUTING.md](C
 
 ## License and credits
 
-The code and generated sounds are under the [MIT License](LICENSE). See [CREDITS.md](CREDITS.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The code and generated sounds are under the [MIT License](LICENSE). The model patches in `model/` are adapted from a CC BY 4.0 model and keep that license. See [CREDITS.md](CREDITS.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 This is an unofficial fan project, not affiliated with or endorsed by any game developer or publisher. It contains no original game files, and it isn't made for online play. All trademarks belong to their owners.

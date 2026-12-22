@@ -37,7 +37,7 @@ jobs:
           {
             echo "Download **Griefers-Garage-OppressorMk2-${GITHUB_REF_NAME#v}.zip**, unzip it, and follow INSTALL.txt. You need [ViceHook](https://github.com/0x000NULL/vicehook) first."
             echo
-            echo "The bike looks like one of the game's own motorcycles. The custom model isn't included."
+            echo "To see the custom model, run build-model.bat after installing. It makes the model from your own copy of the game."
             echo
             echo "## Changes"
             awk '/^## /{n++; next} n==1' ../../CHANGELOG.md

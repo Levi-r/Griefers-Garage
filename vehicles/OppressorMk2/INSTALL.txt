@@ -5,13 +5,20 @@ You need ViceHook first: https://github.com/0x000NULL/vicehook
 INSTALL
 1. Copy OppressorMk2.asi and the OppressorMk2 folder into the mods folder that holds ViceHook.dll.
 2. Start story mode. If it's already running, press Insert to reload plugins.
-3. On foot, tap R1 + D-pad up (or B on a keyboard). Hold it for the vehicle wheel.
+3. For the custom model, see CUSTOM MODEL below.
+4. On foot, tap R1 + D-pad up (or B on a keyboard). Hold it for the vehicle wheel.
+
+CUSTOM MODEL
+Without this you ride one of the game's own motorcycles. It's made on your PC from your own copy of the game (version 1.0.2.1).
+1. Put vicerpf_mods.dll, 0.2.5 or newer, next to ViceHook.dll: https://github.com/0x000NULL/vicerpf-modloader/releases/latest
+2. Put vicerpf.exe in OppressorMk2\model: https://github.com/0x000NULL/vicerpf/releases/latest
+3. Double-click build-model.bat in that folder. If it asks, drag in the game folder that has levels.rpf in it.
+4. Restart the game.
 
 UPDATE
 Copy the new files over the old ones. If you changed OppressorMk2.ini, keep a copy of yours first.
 
 UNINSTALL
-Delete OppressorMk2.asi and the OppressorMk2 folder.
+Delete OppressorMk2.asi, the OppressorMk2 folder, and loose\OppressorMk2 if you built the custom model.
 
-The bike looks like one of the game's own motorcycles. The custom model isn't included.
 Story mode only. Unofficial fan project.
