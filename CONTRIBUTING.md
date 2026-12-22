@@ -10,7 +10,7 @@ Use the bug report form. Say what you did, what happened, and which versions you
 
 1. Fork the repo and make a branch.
 2. Keep each pull request to one change.
-3. Build it and run the simulator (see [Building](README.md#building)).
+3. Build it and run the simulator (see [Install](README.md#install) and [Testing](README.md#testing)).
 4. Try it in game if you can, and say in the pull request whether you did.
 
 ## Ground rules

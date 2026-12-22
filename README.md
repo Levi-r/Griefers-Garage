@@ -7,7 +7,7 @@ Griefer's Garage brings notorious weaponized vehicles to single-player, with the
 
 **Early version · Windows x64 · Story mode only**
 
-[Vehicles](#vehicles) · [Install](#install) · [Controls](#controls) · [Settings](#settings) · [Building](#building) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
+[Vehicles](#vehicles) · [Install](#install) · [Controls](#controls) · [Settings](#settings) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 
 ## Vehicles
 
@@ -35,20 +35,44 @@ The bike you see is one of the game's own motorcycles. The code can also show a 
 
 ## Install
 
-1. Install ViceHook and check that it loads.
-2. Download the zip from the [latest release](../../releases/latest) and unzip it.
-3. Copy `OppressorMk2.asi` and the `OppressorMk2` folder into the mods folder that holds `ViceHook.dll`:
+### 1. Install ViceHook
 
-   ```text
-   mods/
-     ViceHook.dll
-     OppressorMk2.asi
-     OppressorMk2/
-       OppressorMk2.ini
-       sounds/
-   ```
+Get it from [its own page](https://github.com/0x000NULL/vicehook) and check that it loads.
 
-4. Start story mode. If it's already running, press **Insert** to reload plugins.
+### 2. Get the mod
+
+**Download it (easiest).** Get the zip from the [latest release](../../releases/latest) and unzip it.
+
+**Or build it yourself.** Install Visual Studio with the C++ workload, download this repo, and run this in a command prompt from the repo's folder:
+
+```bat
+cd vehicles\OppressorMk2
+build.bat
+```
+
+This makes `OppressorMk2.asi` in that folder.
+
+### 3. Copy it into the mods folder
+
+That's the folder that holds `ViceHook.dll`. It should end up like this:
+
+```text
+mods/
+  ViceHook.dll
+  OppressorMk2.asi
+  OppressorMk2/
+    OppressorMk2.ini
+    sounds/
+```
+
+- **From the zip:** copy `OppressorMk2.asi` and the `OppressorMk2` folder.
+- **From your own build:** copy `OppressorMk2.asi`, make an `OppressorMk2` folder next to it, and put `OppressorMk2.ini` and the `sounds` folder inside.
+
+### 4. Play
+
+Start story mode. If it's already running, press **Insert** to reload plugins.
+
+### Update or uninstall
 
 To update, copy the new files over the old ones. Keep a copy of `OppressorMk2.ini` first if you changed it.
 
@@ -83,16 +107,9 @@ To add a vehicle to the wheel, use `Name|model`:
 slot2=P-996 LAZER|lazer
 ```
 
-## Building
+## Testing
 
-You only need this to change the mod. Install Visual Studio with the C++ workload, then from a normal command prompt:
-
-```bat
-cd vehicles\OppressorMk2
-build.bat
-```
-
-This writes `OppressorMk2.asi` next to the script. To test it without the game, use the included simulator, which flies the plugin through 13 scripted scenarios (the last step needs Git Bash):
+To test your own build without the game, use the included simulator, which flies the plugin through 13 scripted scenarios. From `vehicles\OppressorMk2`, after building (the last step needs Git Bash):
 
 ```bat
 test\test.bat
