@@ -3,6 +3,7 @@
 **The most hated vehicles online, delivered to your story mode.**
 
 Griefer's Garage brings notorious weaponized vehicles to single-player, with the handling, weapons and sounds that made them infamous. Call one from a vehicle wheel, climb on, and ruin the day of people who aren't real.
+<img width="862" height="802" alt="image" src="https://github.com/user-attachments/assets/b5ae0353-ae55-41af-8cf6-c9dd94cb1418" />
 
 **Early version · Windows x64 · Story mode only**
 
