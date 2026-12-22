@@ -1,0 +1,21 @@
+# Build output
+obj/
+*.asi
+*.dll
+*.exe
+*.lib
+*.exp
+*.obj
+*.pdb
+
+# Made while playing
+*.log
+flight.csv
+
+# Game files and anything converted from them never belong here
+loose/
+*.rpf
+*.zdr
+*.ztyp
+*.ztd
+*.glb

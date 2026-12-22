@@ -1,0 +1,21 @@
+name: Build
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: vehicles/OppressorMk2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the plugin
+        shell: cmd
+        run: call build.bat
+      - name: Build the simulator
+        shell: cmd
+        run: call test\test.bat
