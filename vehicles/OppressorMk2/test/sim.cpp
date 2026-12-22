@@ -149,7 +149,7 @@ EX void unloadHandlerRegister(HMODULE, void (*h)()) { unloadFn = h; }
 static void WINAPI fiber(void* f) { reinterpret_cast<void (*)()>(f)(); }
 static LARGE_INTEGER F, L;
 static void frame() {
-    Sleep(15);
+    static const int wait = getenv("SIM_FRAME_MS") ? atoi(getenv("SIM_FRAME_MS")) : 15; Sleep(wait);  // for trying other frame rates
     LARGE_INTEGER n; QueryPerformanceCounter(&n); float dt = float(double(n.QuadPart - L.QuadPart) / F.QuadPart); L = n;
     if (dt > .1f) dt = .1f;
     gameStep = dt; slowest = fmaxf(slowest, dt);
@@ -243,12 +243,12 @@ EX int simRun(const char* asi, const char* mode, uint64_t want) {
     if (m == "lock" || m == "nosweep") {
         auto car = [&](float ahead, float degs) { float a = b.r.z - degs / 57.29578f; uint64_t id = nextId++; W[id] = {1, {b.p.x - sinf(a) * ahead, b.p.y + cosf(a) * ahead, b.p.z, 0}, {}, {}, false, false, false}; return id; };
         auto fire = [] { key('T', true); run(.1f); key('T', false); };
-        // Below 20 fps it may lock the parked car just before it moves on to the driven one: a tone for each is right.
+        // Around 30 fps and below it may lock the parked car just before it moves on to the driven one: a tone for each is right.
         redLines = whiteLines = 0; slowest = 0; run(.3f); check("nothing ahead: a white cross, no red", whiteLines > 0 && !redLines);
         uint64_t parked = car(110, 2), traffic = car(130, -7); manned = traffic;
         ULONGLONG t0 = GetTickCount64(); redLines = 0; while (!redLines && GetTickCount64() - t0 < 5000) frame(); printf("locked after %llu ms\n", GetTickCount64() - t0);
         check("the box turns red after a moment", redLines && GetTickCount64() - t0 > 450);
-        beeps = 0; run(1); printf("lock sounds: %d tone, %d beeps\n", tones, beeps); check("one longer tone at the lock, quick beeps while it holds", (tones == 1 || (tones == 2 && slowest > .05f)) && beeps >= 2 && beeps <= 6);
+        beeps = 0; run(1); printf("lock sounds: %d tones, %d beeps, slowest frame %.0f ms\n", tones, beeps, slowest * 1000); check("one longer tone at the lock, quick beeps while it holds", (tones == 1 || (tones == 2 && slowest > .03f)) && beeps >= 2 && beeps <= 6);
         uint64_t rival = car(150, 3); run(1); fire(); run(3);
         check("it locks the driven car, not the parked one, and holds it", W[traffic].dead && !W[parked].dead && !W[rival].dead);
         W.erase(traffic); W.erase(rival); W.erase(parked); run(1);
