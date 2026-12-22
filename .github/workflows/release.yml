@@ -1,0 +1,45 @@
+name: Release
+# Pushing a tag such as v2.7.1 builds, tests and publishes the download.
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: vehicles/OppressorMk2
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that the tag matches the version in the code
+        run: grep -F "kVersion = \"${GITHUB_REF_NAME#v}\"" src/OppressorMk2.cpp
+      - name: Build the plugin
+        shell: cmd
+        run: call build.bat
+      - name: Build the simulator
+        shell: cmd
+        run: call test\test.bat
+      - name: Fly the test scenarios
+        run: bash test/run.sh
+      - name: Pack
+        run: |
+          bash tools/pack.sh
+          name="Griefers-Garage-OppressorMk2-${GITHUB_REF_NAME#v}.zip"
+          (cd dist && 7z a "../$name" .)
+          sha256sum "$name" | tee "$name.sha256"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "Download **Griefers-Garage-OppressorMk2-${GITHUB_REF_NAME#v}.zip**, unzip it, and follow INSTALL.txt. You need [ViceHook](https://github.com/0x000NULL/vicehook) first."
+            echo
+            echo "The bike looks like one of the game's own motorcycles. The custom model isn't included."
+            echo
+            echo "## Changes"
+            awk '/^## /{n++; next} n==1' ../../CHANGELOG.md
+          } > notes.md
+          gh release create "$GITHUB_REF_NAME" Griefers-Garage-*.zip Griefers-Garage-*.zip.sha256 --verify-tag --title "Oppressor Mk II ${GITHUB_REF_NAME#v}" --notes-file notes.md

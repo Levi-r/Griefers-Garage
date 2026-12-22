@@ -1,0 +1,17 @@
+Griefer's Garage: Oppressor Mk II
+
+You need ViceHook first: https://github.com/0x000NULL/vicehook
+
+INSTALL
+1. Copy OppressorMk2.asi and the OppressorMk2 folder into the mods folder that holds ViceHook.dll.
+2. Start story mode. If it's already running, press Insert to reload plugins.
+3. On foot, tap R1 + D-pad up (or B on a keyboard). Hold it for the vehicle wheel.
+
+UPDATE
+Copy the new files over the old ones. If you changed OppressorMk2.ini, keep a copy of yours first.
+
+UNINSTALL
+Delete OppressorMk2.asi and the OppressorMk2 folder.
+
+The bike looks like one of the game's own motorcycles. The custom model isn't included.
+Story mode only. Unofficial fan project.

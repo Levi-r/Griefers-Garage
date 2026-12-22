@@ -1,5 +1,6 @@
 # Build output
 obj/
+dist/
 *.asi
 *.dll
 *.exe

@@ -4,7 +4,7 @@
 
 Griefer's Garage brings notorious weaponized vehicles to single-player, with the handling, weapons and sounds that made them infamous. Call one from a vehicle wheel, climb on, and ruin the day of people who aren't real.
 
-**Early version · Windows x64 · Story mode only · Source only**
+**Early version · Windows x64 · Story mode only**
 
 [Vehicles](#vehicles) · [Install](#install) · [Controls](#controls) · [Settings](#settings) · [Building](#building) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 
@@ -31,15 +31,12 @@ The bike you see is one of the game's own motorcycles. The code can also show a 
 - A compatible, legally obtained copy of the game that already runs with mods
 - [ViceHook](https://github.com/0x000NULL/vicehook) (developed with 0.27.0)
 - Optional: [Kerosene](https://github.com/ACDevkit/Kerosene), which adds a page for the mod under **Addons**
-- Visual Studio with the C++ workload, to build it
 
 ## Install
 
-There are no ready-made downloads yet, so build it first.
-
 1. Install ViceHook and check that it loads.
-2. [Build](#building) the vehicle.
-3. Copy these into the mods folder that holds `ViceHook.dll`:
+2. Download the zip from the [latest release](../../releases/latest) and unzip it.
+3. Copy `OppressorMk2.asi` and the `OppressorMk2` folder into the mods folder that holds `ViceHook.dll`:
 
    ```text
    mods/
@@ -51,6 +48,8 @@ There are no ready-made downloads yet, so build it first.
    ```
 
 4. Start story mode. If it's already running, press **Insert** to reload plugins.
+
+To update, copy the new files over the old ones. Keep a copy of `OppressorMk2.ini` first if you changed it.
 
 To uninstall, delete `OppressorMk2.asi` and the `OppressorMk2` folder.
 
@@ -85,7 +84,7 @@ slot2=P-996 LAZER|lazer
 
 ## Building
 
-From a normal command prompt:
+You only need this to change the mod. Install Visual Studio with the C++ workload, then from a normal command prompt:
 
 ```bat
 cd vehicles\OppressorMk2
@@ -106,7 +105,7 @@ vehicles/OppressorMk2/
   src/      the plugin
   sounds/   generated sound effects
   test/     simulator and scripted scenarios
-  tools/    sound generator
+  tools/    sound generator and release packer
 ```
 
 ## Known issues

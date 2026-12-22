@@ -11,7 +11,6 @@ Plans, not promises. There are no dates.
 
 - Move the vehicle wheel and shared flight, missile and sound code out of the Oppressor so every vehicle can use it
 - Find a way to offer the custom model without distributing game data
-- Ready-made downloads
 
 ## Later
 
